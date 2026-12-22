@@ -10,8 +10,8 @@ CSS_VER = "20261129k"
 # GA4（このサイトの登録・2026-12-14 台帳237）
 GA = """<script async src="https://www.googletagmanager.com/gtag/js?id=G-2SHRTT087E"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-2SHRTT087E');</script>"""
 AD = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1061443138303693" crossorigin="anonymous"></script>'
-NAV = [("基地イベント", "/event/"), ("岩国フレンドシップデー", "/event/iwakuni/")]
-SECTION_NAME = {"event": ("基地イベント", "/event/")}
+NAV = [("基地イベント", "/event/"), ("岩国フレンドシップデー", "/event/iwakuni/"), ("基地と地位協定を知る", "/guide/")]
+SECTION_NAME = {"event": ("基地イベント", "/event/"), "guide": ("基地と地位協定を知る", "/guide/")}
 
 def esc(s): return html.escape(s, quote=True)
 def strip(s): return re.sub(r"<[^>]+>", "", s).strip()
