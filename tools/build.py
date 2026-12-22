@@ -547,6 +547,9 @@ def main():
     open(os.path.join(ROOT, "sitemap.xml"), "w").write("\n".join(sm) + "\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n")
     print("pages", len(urls))
+    # 検索の語への答えの箱（tools/ctr-blocks.json）を最後に入れる。node が無い時は飛ばす（2026-12-22）
+    import subprocess, shutil
+    if shutil.which("node"): subprocess.run(["node", os.path.join(ROOT, "tools", "ctr-blocks.js"), ROOT, os.path.join(ROOT, "tools", "ctr-blocks.json")], check=False)
 
 if __name__ == "__main__":
     main()
