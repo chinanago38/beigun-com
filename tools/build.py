@@ -478,7 +478,7 @@ def render(url, title, desc, body):
     crumb = " › ".join(f'<a href="{u}">{esc(t)}</a>' if u else esc(t) for t, u in crumbs)
     if url == "/":
         from usmil_block import usmil_block
-        hero = top_hero(body) + usmil_block() + photo_wall()
+        hero = top_hero(body) + "<!--BGJ-HERE-->" + usmil_block() + photo_wall()
     if url == "/calendar/":
         body = link_garrisons(archive_rows(body))
     body = ul_to_cards(body)
@@ -491,6 +491,10 @@ def render(url, title, desc, body):
     if os.path.exists(lm):  # 写真は手元の webp（幅1200px以下）を出す（tools/photos_local.py）
         import json as _j
         for src, loc in _j.load(open(lm, encoding="utf-8")).items(): main = main.replace(src, loc)
+    if url in ("/", "/event/"):  # 開放日の実況と表（tools/jikkyo.py・2026-12-25）
+        import jikkyo
+        main = jikkyo.inject("top" if url == "/" else "event", main)
+        jikkyo.feed()
     nav = "".join(f'<a href="{u}">{t}</a>' for t, u in NAV if os.path.exists(os.path.join(ROOT, u.strip("/"), "index.html")) )
     return f"""<!DOCTYPE html>
 <html lang="ja">

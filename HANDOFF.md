@@ -1,4 +1,5 @@
 # HANDOFF
+- 2026-12-25 トップに開放日の実況タイムライン・2027年の表・投票コメント・RSS（tools/jikkyo.py・build.py が呼ぶ）。岩国2027年5月2日の発表を反映。次：/event/ の上げは門番で止まっていて返事待ち（本番は未反映）。
 - 2026-12-23 フッターのちんあなご編集部のマークに、トップ（/）へのリンク（class="mark-top"・読み上げ「トップへ」）を付けた（運営者の OK・作る元と本番の全ページ・大きさと位置は同じ）。次：なし
 - 2026-12-23 全ページに見えるパンくず（帯のすぐ下）と構造化データ（BreadcrumbList・WebPage、トップは WebSite・Organization）を入れた。印は class="pkz"・id="pkz-css"・id="pkz-ld"＝作り直しで消さない（build.js の最後で写す・push-files も写す）。道具と使い方：PC の D:/claudecode-work/pankuzu-1222/progress.md。次：なし。
 - 2026-12-22 AdSense 申請前の点検（手伝い adsense-apply-1222）：地位協定の見直しのページに日本政府の考え方（参議院の答弁書2本）を足した＝県だけの見方にしない。次：AdSense の結果待ち。
